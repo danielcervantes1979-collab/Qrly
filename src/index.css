@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand-vibrant: #3B82F6;
+  --color-brand-deep: #1E40AF;
+  --color-primary: #1E40AF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EDF0FF;
+  --color-on-primary-container: #001A42;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #191C1E;
+  --color-surface-container-low: #F3F4F6;
+  --color-surface-container: #F0F1F3;
+  --color-surface-container-high: #E1E2E4;
+  --color-on-surface-variant: #444749;
+  --color-outline: #757779;
+  --color-outline-variant: #E1E2E4;
+  --color-warning-container: #FFEDE4;
+  --color-on-warning-container: #502400;
+  --color-warning-accent: #DF7412;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  --font-display: "Inter", sans-serif;
+  --font-headline: "Inter", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes qrPanelFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qr-panel-animate {
+  animation: qrPanelFadeIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Smooth focus ring and reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qrly — Panel de Cuenta</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-vibrant': '#3B82F6',
+        'brand-deep': '#1E40AF',
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001A42',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#F0F1F3',
+        'surface-container-high': '#E1E2E4',
+        'on-surface-variant': '#444749',
+        'outline': '#757779',
+        'outline-variant': '#E1E2E4',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#502400',
+        'warning-accent': '#DF7412',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra de navegación superior (idéntica al shell principal) -->
+    <header class="bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl min-h-16 py-sm flex items-center justify-between gap-sm sm:gap-md">
+        <a href="../qrly-generator/QrlyGenerator.html" class="inline-flex items-center gap-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-vibrant rounded-md">
+          <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-brand-vibrant flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="5.5" y="5.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="16.5" y="5.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="5.5" y="16.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <circle cx="15.5" cy="15.5" r="1.5" fill="#FFFFFF"></circle>
+              <circle cx="19.5" cy="15.5" r="1.5" fill="#FFFFFF"></circle>
+              <circle cx="15.5" cy="19.5" r="1.5" fill="#FFFFFF"></circle>
+              <rect x="18.5" y="18.5" width="2.5" height="2.5" rx="0.8" fill="#FFFFFF"></rect>
+            </svg>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tracking-tight">Qrly</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant hidden md:inline">Tu QR, a tu estilo</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="flex items-center justify-end gap-sm sm:gap-lg min-w-0 flex-wrap">
+          <a href="#api" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change py-xs">API</a>
+          <a href="../white-label-pricing/WhiteLabelPricing.html" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change py-xs">Marca Blanca</a>
+          <a href="../user-login/UserLogin.html" data-design-text-token="label-sm" class="inline-flex items-center justify-center px-sm sm:px-md py-xs sm:py-sm rounded-md bg-primary-container text-on-primary-container hover:bg-brand-vibrant hover:text-on-primary font-label text-label-sm transition-colors duration-state-change">Iniciar Sesión</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-lg sm:py-xl flex flex-col gap-xl">
+      <!-- Encabezado de bienvenida + CTA principal -->
+      <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface">Mi Cuenta</h1>
+            <span data-design-text-token="label-sm" class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Plan Agencia</span>
+          </div>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Hola, Sofía Mendoza · sofia@agenciacreativa.es
+          </p>
+        </div>
+
+        <a href="../qrly-generator/QrlyGenerator.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-lg bg-primary text-on-primary shadow-md hover:bg-brand-vibrant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-vibrant transition-colors duration-state-change self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Crear nuevo QR</span>
+        </a>
+      </section>
+
+      <!-- Métricas de cuenta -->
+      <section aria-label="Resumen de actividad" class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col gap-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Códigos QR activos</span>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums">24</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">4 creados esta semana</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col gap-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Escaneos este mes</span>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums">14,820</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">+18% respecto al mes anterior</span>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col gap-xs h-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Subcuentas Marca Blanca</span>
+          <span data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tabular-nums">6 / 10</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dominio: qr.agenciacreativa.es</span>
+        </article>
+      </section>
+
+      <!-- Lista de códigos QR guardados -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Mis códigos QR recientes</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Edita el destino o descarga el PNG en alta resolución</p>
+          </div>
+
+          <label class="relative flex items-center w-full sm:w-72">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="qr-search-input" type="search" placeholder="Buscar por nombre o URL..." class="w-full rounded-DEFAULT border border-outline-variant bg-surface pl-10 pr-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-brand-vibrant focus:ring-2 focus:ring-brand-vibrant/20 focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-variant" id="qr-list">
+          <!-- Fila 1 -->
+          <div class="qr-row py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-search="carta restaurante bistro luna">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Carta Digital — Bistró Luna</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">https://bistroluna.es/menu</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-lg shrink-0">
+              <div class="flex flex-col sm:items-end">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">5,412 escaneos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Activo · 2048px</span>
+              </div>
+              <a href="../qrly-generator/QrlyGenerator.html" data-design-text-token="label-md" class="px-md py-sm rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Editar</a>
+            </div>
+          </div>
+
+          <!-- Fila 2 -->
+          <div class="qr-row py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-search="campana otono calzado norte">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Campaña Otoño — Calzado Norte</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">https://calzadonorte.com/promo</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-lg shrink-0">
+              <div class="flex flex-col sm:items-end">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">4,180 escaneos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Activo · 1024px</span>
+              </div>
+              <a href="../qrly-generator/QrlyGenerator.html" data-design-text-token="label-md" class="px-md py-sm rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Editar</a>
+            </div>
+          </div>
+
+          <!-- Fila 3 -->
+          <div class="qr-row py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-search="wifi invitados estudio mendoza">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Acceso Wi-Fi Invitados — Estudio</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">WIFI:T:WPA;S:EstudioMendoza;;</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-lg shrink-0">
+              <div class="flex flex-col sm:items-end">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">1,925 escaneos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Activo · 1024px</span>
+              </div>
+              <a href="../qrly-generator/QrlyGenerator.html" data-design-text-token="label-md" class="px-md py-sm rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Editar</a>
+            </div>
+          </div>
+
+          <!-- Fila 4 -->
+          <div class="qr-row py-md flex flex-col sm:flex-row sm:items-center justify-between gap-md" data-search="evento feria diseno madrid">
+            <div class="flex items-center gap-md min-w-0">
+              <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">qr_code_2</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Registro Feria de Diseño Madrid</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">https://feriadesign.es/registro</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-lg shrink-0">
+              <div class="flex flex-col sm:items-end">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">3,303 escaneos</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary">Activo · 2048px</span>
+              </div>
+              <a href="../qrly-generator/QrlyGenerator.html" data-design-text-token="label-md" class="px-md py-sm rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low font-label text-label-md transition-colors duration-state-change">Editar</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-surface border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-lg flex flex-col sm:flex-row items-center justify-between gap-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+          © 2026 Qrly — Tu QR, a tu estilo
+        </p>
+        <nav aria-label="Enlaces legales y soporte" class="flex flex-wrap items-center justify-center gap-lg">
+          <a href="#ayuda" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Ayuda</a>
+          <a href="#terminos" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Términos</a>
+          <a href="#privacidad" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Privacidad</a>
+          <a href="#contacto" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">Contacto</a>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('qr-search-input');
+      const rows = document.querySelectorAll('.qr-row');
+      searchInput.addEventListener('input', function (e) {
+        const q = e.target.value.trim().toLowerCase();
+        rows.forEach(function (row) {
+          const hay = (row.getAttribute('data-search') + ' ' + row.textContent).toLowerCase();
+          row.classList.toggle('hidden', q.length > 0 && hay.indexOf(q) === -1);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

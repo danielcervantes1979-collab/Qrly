@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qrly — Iniciar Sesión</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-vibrant': '#3B82F6',
+        'brand-deep': '#1E40AF',
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EDF0FF',
+        'on-primary-container': '#001A42',
+        'surface': '#FFFFFF',
+        'on-surface': '#191C1E',
+        'surface-container-low': '#F3F4F6',
+        'surface-container': '#F0F1F3',
+        'surface-container-high': '#E1E2E4',
+        'on-surface-variant': '#444749',
+        'outline': '#757779',
+        'outline-variant': '#E1E2E4',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#502400',
+        'warning-accent': '#DF7412',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'panel-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-low text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-md py-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra mínima de retorno -->
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <a href="../qrly-generator/QrlyGenerator.html" class="inline-flex items-center gap-sm text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Volver al generador</span>
+      </a>
+    </header>
+
+    <!-- Tarjeta central de inicio de sesión -->
+    <main class="flex-1 flex items-center justify-center py-xl">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-lg sm:p-xl shadow-md w-full max-w-md flex flex-col gap-lg">
+        <!-- Identidad Qrly -->
+        <div class="flex flex-col items-center text-center gap-sm">
+          <span class="w-12 h-12 rounded-full bg-brand-vibrant flex items-center justify-center shadow-sm" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="5.5" y="5.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="16.5" y="5.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="2" stroke="#FFFFFF" stroke-width="2.2"></rect>
+              <rect x="5.5" y="16.5" width="2" height="2" rx="0.5" fill="#FFFFFF"></rect>
+              <circle cx="15.5" cy="15.5" r="1.5" fill="#FFFFFF"></circle>
+              <circle cx="19.5" cy="15.5" r="1.5" fill="#FFFFFF"></circle>
+              <circle cx="15.5" cy="19.5" r="1.5" fill="#FFFFFF"></circle>
+              <rect x="18.5" y="18.5" width="2.5" height="2.5" rx="0.8" fill="#FFFFFF"></rect>
+            </svg>
+          </span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inicia sesión en Qrly</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Administra tus códigos guardados, analíticas y portal de Marca Blanca.
+          </p>
+        </div>
+
+        <!-- Formulario -->
+        <form action="../account-dashboard/AccountDashboard.html" class="flex flex-col gap-md">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Correo electrónico</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input type="email" value="sofia@agenciacreativa.es" placeholder="tu@correo.com" inputmode="email" required class="w-full rounded-DEFAULT border border-outline-variant bg-surface pl-10 pr-md py-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-brand-vibrant focus:ring-2 focus:ring-brand-vibrant/20 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <div class="flex flex-col gap-xs w-full">
+            <div class="flex items-center justify-between gap-sm">
+              <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Contraseña</label>
+              <a href="#recuperar" data-design-text-token="label-sm" class="font-label text-label-sm text-primary hover:underline">¿Olvidaste tu contraseña?</a>
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" type="password" value="qrly-demo-2026" autocomplete="current-password" required class="w-full rounded-DEFAULT border border-outline-variant bg-surface pl-10 pr-10 py-sm font-body text-body-md text-on-surface focus:border-brand-vibrant focus:ring-2 focus:ring-brand-vibrant/20 focus:outline-none transition-colors duration-state-change">
+              <button id="toggle-pw-btn" type="button" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 text-on-surface-variant hover:text-on-surface cursor-pointer">
+                <span id="toggle-pw-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-primary text-on-primary shadow-md hover:bg-brand-vibrant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-vibrant transition-colors duration-state-change cursor-pointer mt-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Entrar a mi cuenta</span>
+          </button>
+        </form>
+
+        <!-- Separador y accesos sociales -->
+        <div class="flex items-center gap-sm">
+          <div class="flex-1 h-px bg-outline-variant"></div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">o continúa con</span>
+          <div class="flex-1 h-px bg-outline-variant"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-sm">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-md bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Google</span>
+          </button>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-md py-sm rounded-md bg-surface border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md" class="font-label text-label-md">GitHub</span>
+          </button>
+        </div>
+
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-center">
+          ¿No tienes cuenta? <a href="#registro" class="font-label text-primary hover:underline">Regístrate gratis</a>
+        </p>
+      </article>
+    </main>
+
+    <footer class="text-center">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+        © 2026 Qrly — No necesitas crear cuenta para generar y descargar QRs gratis
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const toggleBtn = document.getElementById('toggle-pw-btn');
+      const toggleIcon = document.getElementById('toggle-pw-icon');
+      toggleBtn.addEventListener('click', function () {
+        const isHidden = pwInput.type === 'password';
+        pwInput.type = isHidden ? 'text' : 'password';
+        toggleIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+
+
+</body></html>
