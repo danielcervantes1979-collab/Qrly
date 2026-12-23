@@ -30,7 +30,7 @@ interface QrStudioProps {
 }
 
 const DEFAULT_CONFIG: QrConfig = {
-  content: 'https://qrly.app',
+  content: 'https://tu-enlace-aqui.com',
   colorMode: 'solid',
   fgColor: '#1E40AF',
   gradientSecondaryColor: '#3B82F6',
