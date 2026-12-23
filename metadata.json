@@ -1,0 +1,6 @@
+{
+  "name": "Qrly",
+  "description": "Generador de códigos QR estáticos sin registro, API para desarrolladores y plataforma Marca Blanca.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
