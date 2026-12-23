@@ -68,20 +68,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               >
                 Generador
               </button>
-              <button
-                type="button"
-                onClick={() => handleNav('api')}
-                className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                API y Docs
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('pricing')}
-                className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer"
-              >
-                Marca Blanca
-              </button>
             </nav>
 
             {/* Columna 2: Legal y Contacto */}
@@ -124,19 +110,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
       {activeTopic && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-900/60 flex items-center justify-center p-4 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="legal-modal-title"
           onClick={() => setActiveTopic(null)}
         >
           <div
-            className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 rounded-[12px] max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-xl flex flex-col gap-4 transition-colors duration-300 ease-in-out"
+            className="bg-white dark:bg-[#1E293B] border border-slate-200 dark:border-slate-700 rounded-[12px] max-w-[480px] w-full max-h-[85vh] overflow-y-auto p-7 sm:p-8 shadow-xl flex flex-col gap-5 transition-colors duration-300 ease-in-out"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+            <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4 shrink-0">
               <h2 id="legal-modal-title" className="font-headline text-[20px] font-semibold text-[#1E293B] dark:text-[#F1F5F9]">
-                {activeTopic === 'privacidad' && 'Aviso de Privacidad Integral (LFPDPPP)'}
+                {activeTopic === 'privacidad' && 'Aviso de Privacidad'}
                 {activeTopic === 'terminos' && 'Términos de Uso'}
                 {activeTopic === 'contacto' && 'Contacto y Soporte'}
               </h2>
@@ -144,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 type="button"
                 onClick={() => setActiveTopic(null)}
                 aria-label="Cerrar ventana"
-                className="p-1.5 rounded-md text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#0F172A] cursor-pointer"
+                className="p-1.5 rounded-md text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#0F172A] cursor-pointer shrink-0"
               >
                 <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
                   close
@@ -153,52 +139,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </div>
 
             {activeTopic === 'privacidad' && (
-              <div className="flex flex-col gap-3 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+              <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+                <p>En Qrly respetamos tu privacidad. Al usar nuestro generador de códigos QR:</p>
                 <p>
-                  En cumplimiento con la <strong>Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP)</strong> de los Estados Unidos Mexicanos, Qrly informa a sus usuarios sobre el tratamiento de sus datos personales:
+                  No necesitas crear una cuenta ni proporcionar datos personales. Los códigos QR que generas se procesan directamente en tu navegador — no almacenamos tu información en servidores.
                 </p>
                 <p>
-                  <strong>1. Generador público sin registro:</strong> Los códigos QR estáticos generados sin cuenta se procesan directamente en tu navegador y no requieren datos personales ni almacenamiento en servidores.
-                </p>
-                <p>
-                  <strong>2. Datos recabados en cuentas privadas (API y Marca Blanca):</strong> Nombre completo, correo electrónico, contraseña cifrada irreversiblemente (bcrypt) y, de forma opcional para facturación CFDI 4.0 en México, RFC, Razón Social, Régimen Fiscal y Código Postal (cifrados en reposo mediante AES-256-GCM).
-                </p>
-                <p>
-                  <strong>3. Pagos:</strong> Qrly nunca recopila ni almacena números de tarjeta bancaria. Todo procesamiento de pagos se delega directamente a Stripe bajo estándares PCI-DSS.
-                </p>
-                <p>
-                  <strong>4. Derechos ARCO:</strong> Puedes ejercer tus derechos de Acceso, Rectificación, Cancelación y Oposición escribiendo a <strong>privacidad@qrly.app</strong>.
+                  Si tienes alguna duda, puedes escribirnos a: <strong>privacidad@qrly.app</strong>
                 </p>
               </div>
             )}
 
             {activeTopic === 'terminos' && (
-              <div className="flex flex-col gap-3 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+              <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
                 <p>
-                  Qrly ofrece generación gratuita de códigos QR estáticos para uso personal y comercial. Los códigos generados no caducan y enlazan directamente al contenido configurado por el usuario.
-                </p>
-                <p>
-                  Está prohibido utilizar la plataforma o la API REST para distribuir enlaces maliciosos, phishing o contenido ilícito. Las cuotas mensuales de API y subcuentas Marca Blanca dependen del plan vigente contratado.
+                  Qrly ofrece generación gratuita de códigos QR estáticos para uso personal y comercial. Los códigos generados no caducan. Está prohibido usar esta herramienta para distribuir enlaces maliciosos, contenido ilegal o dañino.
                 </p>
               </div>
             )}
 
             {activeTopic === 'contacto' && (
-              <div className="flex flex-col gap-3 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+              <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+                <p>¿Tienes alguna duda o sugerencia? ¡Nos encantaría saber de ti!</p>
                 <p>
-                  ¿Necesitas soporte técnico, integración API personalizada o facturación CFDI empresarial?
-                </p>
-                <p>
-                  Correo de soporte: <strong>soporte@qrly.app</strong> · Horario de atención: Lunes a Viernes de 9:00 a 18:00 (CDMX).
+                  Correo: <strong>soporte@qrly.app</strong> — Horario: Lunes a Viernes, 9:00 a 18:00 (hora de México)
                 </p>
               </div>
             )}
 
-            <div className="flex justify-end pt-2">
+            <div className="flex justify-end pt-3 border-t border-slate-200 dark:border-slate-700 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveTopic(null)}
-                className="px-4 py-2 rounded-md bg-[#1E40AF] dark:bg-[#3B82F6] text-white font-label text-[13px] font-semibold hover:bg-brand-vibrant transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-md bg-[#1E40AF] dark:bg-[#3B82F6] text-white font-label text-[13px] font-semibold hover:bg-brand-vibrant transition-colors cursor-pointer"
               >
                 Entendido
               </button>
