@@ -213,10 +213,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <p className="font-medium text-[#1E293B] dark:text-[#F1F5F9]">
                   <span aria-hidden="true">📧 </span>
                   <a
-                    href="mailto:soporte@qrlytools.com"
+                    href="mailto:daniel.cervantes.9791@gmail.com"
                     className="font-semibold text-[#1E40AF] dark:text-[#3B82F6] hover:underline"
                   >
-                    soporte@qrlytools.com
+                    📧 Contactar con el equipo de Herramientas Gratis
                   </a>
                 </p>
               </div>
