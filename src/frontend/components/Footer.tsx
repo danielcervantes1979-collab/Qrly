@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AdSenseSlot } from './AdSenseSlot.tsx';
 import type { AppView } from './Header.tsx';
 
-type LegalTopic = 'terminos' | 'privacidad' | 'contacto' | null;
+type LegalTopic = 'quienes' | 'terminos' | 'privacidad' | 'contacto' | null;
 
 interface FooterProps {
   onNavigate?: (view: AppView) => void;
@@ -10,6 +10,17 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [activeTopic, setActiveTopic] = useState<LegalTopic>(null);
+
+  useEffect(() => {
+    if (!activeTopic) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveTopic(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeTopic]);
 
   const handleNav = (view: AppView) => {
     if (onNavigate) {
@@ -77,6 +88,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </h3>
               <button
                 type="button"
+                onClick={() => setActiveTopic('quienes')}
+                className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
+              >
+                Quiénes somos
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTopic('contacto')}
+                className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
+              >
+                Contacto
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveTopic('privacidad')}
                 className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
               >
@@ -88,13 +113,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
               >
                 Términos de Uso
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTopic('contacto')}
-                className="font-body text-[14px] text-slate-600 dark:text-slate-300 hover:text-[#1E40AF] dark:hover:text-[#3B82F6] hover:underline underline-offset-4 transition-colors cursor-pointer text-left"
-              >
-                Contacto y Soporte
               </button>
             </nav>
           </div>
@@ -122,9 +140,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           >
             <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-700 pb-4 shrink-0">
               <h2 id="legal-modal-title" className="font-headline text-[20px] font-semibold text-[#1E293B] dark:text-[#F1F5F9]">
+                {activeTopic === 'quienes' && 'Quiénes somos'}
                 {activeTopic === 'privacidad' && 'Aviso de Privacidad'}
                 {activeTopic === 'terminos' && 'Términos de Uso'}
-                {activeTopic === 'contacto' && 'Contacto y Soporte'}
+                {activeTopic === 'contacto' && 'Contacto'}
               </h2>
               <button
                 type="button"
@@ -138,15 +157,45 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </button>
             </div>
 
+            {activeTopic === 'quienes' && (
+              <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
+                <p>
+                  Qrly es una herramienta web gratuita pensada para permitir a cualquier persona crear códigos QR personalizados, sin necesidad de registrarse ni pagar.
+                </p>
+                <p>
+                  Nuestro objetivo es ofrecer un generador sencillo, rápido y accesible para negocios, emprendedores, estudiantes y cualquier persona que necesite un código QR.
+                </p>
+                <p>
+                  Todos los códigos QR estáticos se procesan directamente dentro del navegador del usuario, por lo que no se almacenan en servidores.
+                </p>
+              </div>
+            )}
+
             {activeTopic === 'privacidad' && (
               <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
-                <p>En Qrly respetamos tu privacidad. Al usar nuestro generador de códigos QR:</p>
                 <p>
-                  No necesitas crear una cuenta ni proporcionar datos personales. Los códigos QR que generas se procesan directamente en tu navegador — no almacenamos tu información en servidores.
+                  En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP):
                 </p>
-                <p>
-                  Si tienes alguna duda, puedes escribirnos a: <strong>privacidad@qrly.app</strong>
-                </p>
+                <ol className="list-decimal pl-5 flex flex-col gap-3">
+                  <li>
+                    <strong className="text-[#1E293B] dark:text-[#F1F5F9]">Generador público sin registro:</strong>{' '}
+                    Los códigos QR estáticos generados se procesan directamente en tu navegador. No solicitamos ni almacenamos datos personales para usar el generador.
+                  </li>
+                  <li>
+                    <strong className="text-[#1E293B] dark:text-[#F1F5F9]">Cookies y publicidad:</strong>{' '}
+                    Este sitio utiliza Google AdSense para mostrar anuncios. Google puede utilizar cookies para personalizar los anuncios que se muestran a los usuarios.
+                  </li>
+                  <li>
+                    <strong className="text-[#1E293B] dark:text-[#F1F5F9]">Contacto:</strong>{' '}
+                    Para cualquier asunto relacionado con la privacidad, puedes escribirnos a{' '}
+                    <a
+                      href="mailto:soporte@qrlytools.com"
+                      className="font-semibold text-[#1E40AF] dark:text-[#3B82F6] hover:underline"
+                    >
+                      soporte@qrlytools.com
+                    </a>
+                  </li>
+                </ol>
               </div>
             )}
 
@@ -160,9 +209,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {activeTopic === 'contacto' && (
               <div className="flex flex-col gap-4 font-body text-[14px] leading-6 text-slate-600 dark:text-slate-300">
-                <p>¿Tienes alguna duda o sugerencia? ¡Nos encantaría saber de ti!</p>
-                <p>
-                  Correo: <strong>soporte@qrly.app</strong> — Horario: Lunes a Viernes, 9:00 a 18:00 (hora de México)
+                <p>Para cualquier duda, sugerencia o reporte, puedes escribirnos a:</p>
+                <p className="font-medium text-[#1E293B] dark:text-[#F1F5F9]">
+                  <span aria-hidden="true">📧 </span>
+                  <a
+                    href="mailto:soporte@qrlytools.com"
+                    className="font-semibold text-[#1E40AF] dark:text-[#3B82F6] hover:underline"
+                  >
+                    soporte@qrlytools.com
+                  </a>
                 </p>
               </div>
             )}

@@ -30,7 +30,7 @@ interface QrStudioProps {
 }
 
 const DEFAULT_CONFIG: QrConfig = {
-  content: 'https://tu-enlace-aqui.com',
+  content: 'https://qrly.app',
   colorMode: 'solid',
   fgColor: '#1E40AF',
   gradientSecondaryColor: '#3B82F6',
@@ -732,6 +732,16 @@ export const QrStudio: React.FC<QrStudioProps> = ({ initialConfig, onRequireAuth
           </div>
         </div>
       </section>
+
+      {/* Texto breve de presentación y SEO justo antes del generador */}
+      <div className="w-full max-w-3xl mx-auto text-center px-2 flex flex-col gap-1.5">
+        <h2 className="font-headline text-[18px] sm:text-[20px] font-bold text-[#1E293B] dark:text-[#F1F5F9] transition-colors duration-300 ease-in-out">
+          Crea tu código QR personalizado, completamente gratis
+        </h2>
+        <p className="font-body text-[14px] sm:text-[15px] leading-6 text-slate-600 dark:text-slate-300 transition-colors duration-300 ease-in-out">
+          Diseña códigos QR con colores, degradados, formas, logotipos y marcos. Descárgalos en PNG en alta resolución, sin necesidad de registrarte.
+        </p>
+      </div>
 
       {/* Cuerpo principal dividido en dos columnas (45% / 55% en escritorio) */}
       <div className="grid grid-cols-1 lg:grid-cols-[45fr_55fr] gap-6 items-start">
