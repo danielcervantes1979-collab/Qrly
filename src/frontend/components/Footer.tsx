@@ -189,10 +189,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     <strong className="text-[#1E293B] dark:text-[#F1F5F9]">Contacto:</strong>{' '}
                     Para cualquier asunto relacionado con la privacidad, puedes escribirnos a{' '}
                     <a
-                      href="mailto:soporte@qrlytools.com"
-                      className="font-semibold text-[#1E40AF] dark:text-[#3B82F6] hover:underline"
+                      href="mailto:daniel.cervantes.9791@gmail.com"
+                      className="font-semibold text-[14px] dark:text-[#3B82F6] hover:underline"
                     >
-                      soporte@qrlytools.com
+                      📧 Contactar con el equipo de Herramientas Gratis
                     </a>
                   </li>
                 </ol>
